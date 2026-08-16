@@ -62,6 +62,11 @@ réécrit l'unité et redémarre le module — le panneau le signale.
 
 ```bash
 podman build -t localhost/docsearch/plugin-annuaire:0.1.0 .
+# ⚠️ Supprimer l'archive AVANT : le transport docker-archive de podman ne
+# sait pas écrire dans une archive existante et s'arrête sur « Error:
+# docker-archive doesn't support modifying existing images ». Il n'a pas
+# d'option de forçage — vérifié sur podman 5.7.
+rm -f image.tar
 podman save -o image.tar localhost/docsearch/plugin-annuaire:0.1.0
 tar -cf annuaire-0.1.0.tar manifeste.json image.tar
 
