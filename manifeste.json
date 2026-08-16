@@ -1,0 +1,34 @@
+{
+  "nom": "annuaire",
+  "version": "0.1.0",
+  "contract_version": "0.7.0",
+  "image": "localhost/docsearch/plugin-annuaire:0.1.0",
+  "description": "Module d'exemple — pousse un annuaire d'agents dans la recherche",
+  "auteur": "Équipe DocSearch",
+  "capacites": ["ingestion"],
+  "ressources": {"cpus": "0.25", "memoire": "128m"},
+  "sources": [
+    {
+      "nom": "annuaire",
+      "es_index": "annuaire_exemple",
+      "acl_policy": "groupes",
+      "acl_groups": ["docsearch-users"],
+      "label": "Annuaire",
+      "description": "Agents et coordonnées, poussés par le module d'exemple",
+      "fields": [
+        {"nom": "bureau", "es_type": "keyword", "facet": true, "facet_label": "Bureau"},
+        {"nom": "fonction", "es_type": "keyword", "facet": true, "facet_label": "Fonction"},
+        {"nom": "matricule", "es_type": "keyword"}
+      ]
+    }
+  ],
+  "interface": {
+    "admin_panel": [
+      {"cle": "source", "type": "texte", "libelle": "Source visée", "defaut": "annuaire",
+       "aide": "Doit correspondre à une source déclarée ci-dessus"},
+      {"cle": "chemin_donnees", "type": "texte", "libelle": "Fichier d'annuaire",
+       "aide": "Vide = le fichier d'exemple livré dans l'image"},
+      {"cle": "intervalle", "type": "texte", "libelle": "Intervalle (secondes)", "defaut": "300"}
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"matricule": "A-1001", "nom": "Camille Roy",     "fonction": "Cheffe de bureau",        "bureau": "Paris",  "mail": "roy.camille@exemple.gouv.fr",   "telephone": "01 40 00 10 01"},
+  {"matricule": "A-1002", "nom": "Samir Benali",    "fonction": "Chargé de mission",       "bureau": "Lyon",   "mail": "benali.samir@exemple.gouv.fr",  "telephone": "04 72 00 10 02"},
+  {"matricule": "A-1003", "nom": "Hélène Faure",    "fonction": "Adjointe administrative", "bureau": "Paris",  "mail": "faure.helene@exemple.gouv.fr",  "telephone": "01 40 00 10 03"},
+  {"matricule": "A-1004", "nom": "Thomas Nguyen",   "fonction": "Analyste",                "bureau": "Reims",  "mail": "nguyen.thomas@exemple.gouv.fr", "telephone": "03 26 00 10 04"},
+  {"matricule": "A-1005", "nom": "Fatou Diallo",    "fonction": "Responsable des achats",  "bureau": "Lille",  "mail": "diallo.fatou@exemple.gouv.fr",  "telephone": "03 20 00 10 05"},
+  {"matricule": "A-1006", "nom": "Marc Lefèvre",    "fonction": "Contrôleur de gestion",   "bureau": "Lyon",   "mail": "lefevre.marc@exemple.gouv.fr",  "telephone": "04 72 00 10 06"}
+]

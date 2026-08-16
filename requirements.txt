@@ -1,0 +1,8 @@
+# ── docsearch-plugin-annuaire — dépendances ──────────────────
+# Un client Kafka, et rien d'autre : ce module ne parle à personne
+# d'autre, et le réseau des modules ne lui donnerait rien de plus.
+#
+# kafka-python 2.0.2 casse sous Python 3.12 (ModuleNotFoundError:
+# kafka.vendor.six.moves) — kafka-python-ng est le fork maintenu, celui
+# qu'emploie déjà docsearch-ingestion.
+kafka-python-ng==2.2.3
