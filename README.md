@@ -81,13 +81,43 @@ visibles que des membres de `docsearch-users` : c'est la politique d'ACL
 déclarée au manifeste, appliquée par le cœur — le module ne la choisit
 pas.
 
+## Trois facettes fixes s'affichent vides, et deux ne se corrigent pas d'ici
+
+En limitant la recherche à la source « Annuaire », la colonne de gauche
+montre « Type de fichier → Aucun type », « Dossier → Aucun dossier » et
+une « Période de modification » qui ne rend jamais rien. Les facettes
+Bureau et Fonction, elles, fonctionnent — ce sont celles du manifeste.
+
+**Type de fichier et Dossier ne dépendent pas du module.** Le contrat
+écrit `extension: ""` sur TOUT document poussé par un module
+(`documents.py`, `construire_document`) et interdit `folder`, qui est un
+champ réservé. C'est l'interface qui décide d'afficher les sections :
+`dimensionsDeLaSource()`, dans `docsearch-ui-vue/src/utils/facettes.ts`,
+n'a pas de cas pour le type `plugin` et retombe sur les cinq facettes
+fixes. Rien dans ce dépôt ne peut les retirer.
+
+**La période, elle, vient bien du module — et reste sans réponse.** Ce
+module ne pousse **aucune date**, ni `date_created` ni `date_modified`,
+parce que `donnees.json` n'en porte aucune. Les seules dates qu'il
+pourrait fabriquer — l'heure d'indexation, ou le `mtime` du fichier
+d'annuaire — seraient identiques sur les six agents et sauteraient
+ensemble à chaque édition du fichier : un `indexed_at` déguisé en date de
+fiche. On préfère le champ absent au champ faux.
+
+⚠️ **Si vous recopiez ce module pour une source qui, elle, a des
+dates**, poussez `date_modified` et pas seulement `date_created` : la
+facette « Période de modification » et le tri par date portent sur
+`date_modified` seul, et un document qui ne le porte pas est exclu de
+toute période cochée, en silence. Voir
+[docsearch-plugin-rss](../docsearch-plugin-rss), qui s'y est fait prendre.
+
 ## Tests
 
 ```bash
 python -m pytest
 ```
 
-9 tests, aucun service requis. Les messages produits sont passés au
+11 tests, aucun service requis. Les messages produits sont passés au
 **vrai validateur du contrat** : un module d'exemple qui produirait des
 messages refusés par le cœur induirait en erreur tous ceux qui le
 recopient.
