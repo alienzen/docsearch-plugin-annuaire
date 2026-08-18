@@ -1,7 +1,7 @@
 {
   "nom": "annuaire",
   "version": "0.1.0",
-  "contract_version": "0.7.0",
+  "contract_version": "0.8.0",
   "image": "localhost/docsearch/plugin-annuaire:0.1.0",
   "description": "Module d'exemple — pousse un annuaire d'agents dans la recherche",
   "auteur": "Équipe DocSearch",
